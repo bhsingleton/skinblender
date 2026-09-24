@@ -164,6 +164,10 @@ class QSkinBlender(qsingletonwindow.QSingletonWindow):
         self.pasteAverageWeightsAction.setObjectName('pasteAverageWeightsAction')
         self.pasteAverageWeightsAction.triggered.connect(self.on_pasteAverageWeightsAction_triggered)
 
+        self.rigidVerticesAction = QtWidgets.QAction('Rigid Vertices', parent=self.editMenu)
+        self.rigidVerticesAction.setObjectName('rigidVerticesAction')
+        self.rigidVerticesAction.triggered.connect(self.on_rigidVerticesAction_triggered)
+
         self.copySkinAction = QtWidgets.QAction('Copy Skin', parent=self.editMenu)
         self.copySkinAction.setObjectName('copySkinAction')
         self.copySkinAction.triggered.connect(self.on_copySkinAction_triggered)
@@ -171,10 +175,6 @@ class QSkinBlender(qsingletonwindow.QSingletonWindow):
         self.pasteSkinAction = QtWidgets.QAction('Paste Skin', parent=self.editMenu)
         self.pasteSkinAction.setObjectName('pasteSkinAction')
         self.pasteSkinAction.triggered.connect(self.on_pasteSkinAction_triggered)
-
-        self.rigidVerticesAction = QtWidgets.QAction('Rigid Vertices', parent=self.editMenu)
-        self.rigidVerticesAction.setObjectName('rigidVerticesAction')
-        self.rigidVerticesAction.triggered.connect(self.on_rigidVerticesAction_triggered)
 
         self.relaxVerticesAction = QtWidgets.QAction('Relax Vertices', parent=self.editMenu)
         self.relaxVerticesAction.setObjectName('relaxVerticesAction')
@@ -202,9 +202,11 @@ class QSkinBlender(qsingletonwindow.QSingletonWindow):
 
         self.editMenu.addActions([self.copyWeightsAction, self.pasteWeightsAction, self.pasteAverageWeightsAction])
         self.editMenu.addSeparator()
+        self.editMenu.addActions([self.rigidVerticesAction])
+        self.editMenu.addSeparator()
         self.editMenu.addActions([self.copySkinAction, self.pasteSkinAction])
         self.editMenu.addSeparator()
-        self.editMenu.addActions([self.rigidVerticesAction, self.relaxVerticesAction])
+        self.editMenu.addActions([self.relaxVerticesAction])
         self.editMenu.addSeparator()
         self.editMenu.addActions([self.blendVerticesAction, self.blendBetweenVerticesAction, self.blendByDistanceAction])
         self.editMenu.addSeparator()
@@ -1582,8 +1584,10 @@ class QSkinBlender(qsingletonwindow.QSingletonWindow):
 
         # Update active selection
         #
+        replace = QtWidgets.QApplication.keyboardModifiers() != QtCore.Qt.ShiftModifier
+
         selection = self.skin.getVerticesByInfluenceId(*selectedRows)
-        self.skin.setSelection(selection)
+        self.skin.setSelection(selection, replace=replace)
 
     @contextGuard
     def invalidateInfluences(self):

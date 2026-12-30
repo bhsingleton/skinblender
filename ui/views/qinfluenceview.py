@@ -236,7 +236,7 @@ class QInfluenceView(QtWidgets.QTableView):
         :rtype: List[int]
         """
 
-        return self._selectedRows
+        return self._selectedRows.copy()
 
     def selectRow(self, row):
         """
